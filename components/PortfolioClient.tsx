@@ -299,8 +299,28 @@ const measuredResults = [
   { value: "90+", label: "average Google PageSpeed score across 10+ production client sites" },
 ];
 
+type ExperienceProject = { name: string; status: string; href: string; linkLabel: string; summary: string };
+
 // **text** marks the facts a skimming reader should catch.
-const experience = [
+const experience: { org: string; role: string; period: string; points: string[]; projects?: ExperienceProject[] }[] = [
+  {
+    org: "Pholoso Afrika Foundation",
+    role: "Volunteer technical lead",
+    period: "2025 — now",
+    points: [
+      "Technical lead for a **Section 18A non-profit** advancing inclusive education for neurodivergent children.",
+      "Built an **accessibility-first** public site with adjustable colours, text size, wording, read-aloud and reduced motion.",
+    ],
+    projects: [
+      {
+        name: "pholoso.africa",
+        status: "Live",
+        href: "https://pholoso.africa/",
+        linkLabel: "pholoso.africa",
+        summary: "Public site for the Foundation: its advocacy, ecosystem and education work, with a comfort-and-access panel that adapts the page to each visitor.",
+      },
+    ],
+  },
   {
     org: "Tax Consulting South Africa",
     role: "Embedded solution design and AI engineering",
@@ -310,6 +330,22 @@ const experience = [
       "**2-4 concurrent projects**, about **75-80% AI and automation** on .NET, Azure and AWS.",
       "Deployed AI agents for marketing, and built **authentication, encryption, audit logging and backups** into systems holding financial data.",
     ],
+    projects: [
+      {
+        name: "MySARSAssistant",
+        status: "Live",
+        href: "https://www.mysarsassistant.co.za/",
+        linkLabel: "mysarsassistant.co.za",
+        summary: "Automation platform and SARS notices directory that helps tax practitioners and taxpayers understand notices, draft correspondence and manage workflows.",
+      },
+      {
+        name: "SubmitMyVisa",
+        status: "Live",
+        href: "https://www.submitmyvisa.com/",
+        linkLabel: "submitmyvisa.com",
+        summary: "Affordable, independent help preparing South African visa applications, backed by Xpatweb's 15+ years of immigration expertise.",
+      },
+    ],
   },
   {
     org: "Baher Al-Damasy Group",
@@ -318,6 +354,22 @@ const experience = [
     points: [
       "Layered automations and AI workflows onto existing **HubSpot, CRM and ERP** platforms.",
       "Ran infrastructure on **OCI, AWS and Azure**, codified with **Terraform** and OCI CLI.",
+    ],
+    projects: [
+      {
+        name: "BiznizFlowPilot ERP",
+        status: "Live",
+        href: "https://app.mmnexus.co.za",
+        linkLabel: "app.mmnexus.co.za",
+        summary: "Multi-tenant ERP for SMEs: inventory, sales, VAT invoicing, finance, HR/payroll and a role-scoped AI assistant.",
+      },
+      {
+        name: "SEO-GEO Agent",
+        status: "MVP",
+        href: "https://github.com/LehakoeThinane/V1.0-seo-geo-agent-clean",
+        linkLabel: "seo-geo-agent",
+        summary: "Crawls a site, finds SEO issues and applies approved fixes to WordPress. Rules decide what is safe; the LLM only improves wording.",
+      },
     ],
   },
   {
@@ -584,6 +636,25 @@ export default function PortfolioClient() {
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-7 text-[var(--muted)] marker:text-[var(--dim)]">
                   {entry.points.map((point) => <li key={point}><Highlight text={point} /></li>)}
                 </ul>
+                {entry.projects ? (
+                  <div className="mt-5">
+                    <p className="eyebrow">Projects</p>
+                    <ul className="mt-3 grid gap-3 md:grid-cols-2">
+                      {entry.projects.map((project) => (
+                        <li key={project.name} className="card p-4">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="font-semibold text-[var(--text)]">{project.name}</h4>
+                            <span className="rounded-full border border-[var(--green)]/30 bg-[var(--green)]/10 px-2 py-0.5 text-[11px] font-medium text-[var(--green)]">{project.status}</span>
+                          </div>
+                          <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{project.summary}</p>
+                          <a className="focus-ring mt-3 inline-block rounded font-mono text-xs text-[var(--accent)] hover:underline" href={project.href} target="_blank" rel="noopener noreferrer">
+                            {project.linkLabel} ↗
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
               </div>
             </li>
           ))}
